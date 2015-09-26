@@ -22,7 +22,7 @@ The main logic of the application is then outsourced to the individual modules. 
 
 ![Project-Structure](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_02.png)
 
-After that the necessary project references can be added. For this sample application, the following DLLs are required
+After that the necessary project references can be added. For this sample application, the following DLLs are required (all available via NuGet)
 
 * Prism.dll (via [NuGet](https://www.nuget.org/packages/Prism.Core/))
 * Prism.Wpf.dll (via [NuGet](https://www.nuget.org/packages/Prism.Wpf/))
