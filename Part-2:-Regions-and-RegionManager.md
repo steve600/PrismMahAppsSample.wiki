@@ -163,3 +163,36 @@ In this example three views are registered.
 So the MainWindow should look like this:
 
 ![http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png)
+
+## Flyouts
+
+In the FlyoutRegion you can define any number of flyouts and to identify these flyouts they need to implement the Interface _IFlyoutView_:
+
+```c#
+namespace PrismMahAppsSample.Infrastructure.Interfaces
+{
+    public interface IFlyoutView
+    {
+        string FlyoutName { get; }
+    }
+}
+```
+
+This Interface contains only one property with the name of the Flyout. To open the flyout you can do the following:
+
+```c#
+public void ShowFlyout(string flyoutName)
+{
+	var region = _regionManager.Regions[RegionNames.FlyoutRegion];
+
+	if (region != null)
+	{
+		var flyout = region.Views.Where(v => v is IFlyoutView && ((IFlyoutView)v).FlyoutName.Equals(flyoutName)).FirstOrDefault() as Flyout;
+
+		if (flyout != null)
+		{
+			flyout.IsOpen = !flyout.IsOpen;
+		}
+	}
+}
+```
