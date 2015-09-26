@@ -4,4 +4,9 @@ A region is a class that implements the _IRegion_ interface. The term region rep
 
 A region can contain zero or more items. Depending on the type of host control the region is managing, one or more of the items could be visible. For example, a ContentControl can display only a single object. However, the region in which it is located can contain many items, and an ItemsControl can display multiple items. This allows each item in the region to be visible in the UI.
 
-The **RegionManager** class is responsible for creating and maintaining a collection of regions for the host controls. The RegionManager uses a control-specific adapter that associates a new region with the host control. The following illustration shows the relationship between the region, control, and adapter set up by the **RegionManager**.
+The **RegionManager** class is responsible for creating and maintaining a collection of regions for the host controls. The RegionManager uses a control-specific adapter that associates a new region with the host control. The following illustration shows the relationship between the region, control, and adapter set up by the **RegionManager**. Here you can see the relationships (picture taken from here: [https://msdn.microsoft.com/en-us/library/ff921098(v=pandp.40).aspx#sec11](https://msdn.microsoft.com/en-us/library/ff921098(v=pandp.40).aspx#sec11))
+
+![Region, control, and adapter relationship](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_07.png)
+
+In the sample application the following regions exists:
+
