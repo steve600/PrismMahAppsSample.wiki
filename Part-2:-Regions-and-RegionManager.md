@@ -201,7 +201,7 @@ public void ShowFlyout(string flyoutName)
 
 ### FlyoutService
 
-To make the behavior for opening flyouts globally available there is a FlyoutService (again a big thanks to Brian Lagunas for this). This service provides a command to open a specific flyout (the command expects the flyout name as parameter):
+To make the behavior for opening flyouts globally available there is a FlyoutService (again a big thanks to Brian Lagunas for this ;-)). This service provides a command to open a specific flyout (the command expects the flyout name as parameter):
 
 ```c#
 public class FlyoutService : IFlyoutService
@@ -267,7 +267,7 @@ namespace PrismMahAppsSample.Infrastructure
 }
 ```
 
-The following code example shows how to bind this command to a button:
+Now you can bind this command to a user control. The following code example shows how to bind this command to a button:
 
 ```xaml
 ...
