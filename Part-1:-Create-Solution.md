@@ -26,3 +26,10 @@ After that the necessary project references can be added. For this sample applic
 * Microsoft.Practices.ServiceLocation.dll (via [NuGet](https://www.nuget.org/packages/CommonServiceLocator/))
 * Microsoft.Practices.Unity.dll (via [NuGet](https://www.nuget.org/packages/Unity/))
 
+**Initialization of a Prism-Application**
+
+The bootstrapper is a class that is responsible for the initialization of an application built using the Prism Library. The Prism-Library includes default abstract Bootstrapper base classes that can be specialized for use with any DI-container. Many of the methods on the bootstrapper classes are virtual methods so you can override these methods as appropriate in your own custom bootstrapper implementation. These are the basic stages of the bootstrapping process (picture is taken from here: [https://msdn.microsoft.com/en-us/library/gg430868(v=pandp.40).aspx](https://msdn.microsoft.com/en-us/library/gg430868(v=pandp.40).aspx)):
+
+![Basic Bootstrapping-Process](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_03.png)
+
+For this example Unity is used as DependencyInjection container and therefore reason also the special "Unity Bootstrapper" is base class for the Bootstrapper uses. However PRISM supports another DI container and provides for this as special base classes. So if another DI container to be used check simply times whether PRISM already provideFor this example, Unity is used as DependencyInjection container and for this reason also the special "Unity Bootstrapper" is base class for the Bootstrapper uses. However PRISM supports another DI container and provides for this as special base classes. So if another DI container to be used check simply times whether PRISM already provides an appropriate base class.s an appropriate base class.
