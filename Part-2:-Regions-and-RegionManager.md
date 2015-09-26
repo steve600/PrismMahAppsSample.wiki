@@ -164,6 +164,8 @@ So the MainWindow should look like this:
 
 ![http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png)
 
+The same mechanism is used later by the Prism modules to register their views. 
+
 ## Flyouts
 
 In the FlyoutRegion you can define any number of flyouts and to identify these flyouts they need to implement the Interface _IFlyoutView_:
