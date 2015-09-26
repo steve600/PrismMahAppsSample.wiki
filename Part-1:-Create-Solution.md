@@ -44,17 +44,31 @@ To create a bootstrapper based on Unity proceed as follows:
 
 1. Create a new class _Bootstrapper_ in the Shell-Project
 2. Add the following using-Statements
-
-   `using Prism.Unity;`
+```c#
+using Prism.Unity;
+using Microsoft.Practices.Unity;
+```
 3. Change the signature of the class as follows
-
-    `public class Bootstrapper : UnityBootstrapper
-    {
-    }`
+```c#
+public class Bootstrapper : UnityBootstrapper
+{
+}
+```
 4. Override the _**CreateShell**_ method (within this method the main window of the application is created):
-
-    `protected override DependencyObject CreateShell()
+```c#
+protected override DependencyObject CreateShell()
 {
     return Container.Resolve<Window>();
-}`
+}
+```
+5. Override _**InitializeShell**_ method:
+```c#
+protected override void InitializeShell()
+{
+    base.InitializeShell();
 
+    Application.Current.MainWindow = (Window)this.Shell;
+    Application.Current.MainWindow.Show();
+}
+```
+    
