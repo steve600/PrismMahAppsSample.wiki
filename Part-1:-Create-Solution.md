@@ -100,3 +100,57 @@ These are the basic steps for creating a Prism application. Now you should be ab
 ![MainWindow with default style](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_04.png)
 
 ## Use MahApps.Metro Style
+
+To use MahApps.Metro we have to install the necessary packages. This can easily be be done with the NuGet package manager. You can mark the "include prerelease" checkbox in order to get the most current version of MahApps.Metro:
+
+![NuGet package manager MahApps.Metro](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_05.png)
+
+After installing MahApps.Metro change the MainWindow.xaml as follows:
+
+* add the following namespace: `xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"`
+* change `<Window ...` tag to `<metro:MetroWindow ...`
+
+Now the MainWindow.xaml should look like this:
+```xml
+<metro:MetroWindow x:Class="PrismMahAppsSample.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PrismMahAppsSample"
+        xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
+        GlowBrush="{DynamicResource AccentColorBrush}"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="350" Width="525">
+    <Grid>
+        
+    </Grid>
+</metro:MetroWindow>
+```
+Now change the base class of the MainWindow as follows:
+```c#
+// using statements...
+using MahApps.Metro.Controls
+
+public partial class MainWindow : MetroWindow
+{
+  // ...
+}
+```
+All of MahApp.Metro's resources are contained within separate resource dictionaries. In order for most of the controls to adopt the MahApps.Metro theme, you will need to add the following ResourceDictionaries to your App.xaml:
+```xml
+<Application.Resources>
+  <ResourceDictionary>
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+      <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+      <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+      <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+      <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+</Application.Resources>
+```
+Now the MainWindow should have the Metro-Styling:
+
+ ![Metro-Window](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_06.png)
