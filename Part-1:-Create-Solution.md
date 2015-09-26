@@ -32,4 +32,29 @@ The bootstrapper is a class that is responsible for the initialization of an app
 
 ![Basic Bootstrapping-Process](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_03.png)
 
-For this example Unity is used as DependencyInjection container and therefore reason also the special "Unity Bootstrapper" is base class for the Bootstrapper uses. However PRISM supports another DI container and provides for this as special base classes. So if another DI container to be used check simply times whether PRISM already provideFor this example, Unity is used as DependencyInjection container and for this reason also the special "Unity Bootstrapper" is base class for the Bootstrapper uses. However PRISM supports another DI container and provides for this as special base classes. So if another DI container to be used check simply times whether PRISM already provides an appropriate base class.s an appropriate base class.
+For this example Unity is used as DependencyInjection container and therefore the _UnityBootstrapper_ base class is used for the Bootstrapper. However Prism supports some other DI-Containers and also provides base classes for the following DI-Containers. 
+
+* Unity (my preferred DI-Container) - [https://github.com/unitycontainer/unity](https://github.com/unitycontainer/unity)
+* Autofac - [http://autofac.org/](http://autofac.org/)
+* Managed Extensibility Framework (MEF) - [https://msdn.microsoft.com/de-de/library/dd460648(v=vs.110).aspx](https://msdn.microsoft.com/de-de/library/dd460648(v=vs.110).aspx)
+* Ninject - [http://www.ninject.org/](http://www.ninject.org/)
+* StructureMap - [http://docs.structuremap.net/](http://docs.structuremap.net/)
+
+To create a bootstrapper based on Unity proceed as follows:
+
+1. Create a new class _Bootstrapper_ in the Shell-Project
+2. Add the following using-Statements
+
+   `using Prism.Unity;`
+3. Change the signature of the class as follows
+
+    `public class Bootstrapper : UnityBootstrapper
+    {
+    }`
+4. Override the _**CreateShell**_ method (within this method the main window of the application is created):
+
+    `protected override DependencyObject CreateShell()
+{
+    return Container.Resolve<Window>();
+}`
+
