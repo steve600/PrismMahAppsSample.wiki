@@ -138,7 +138,7 @@ All defined regions use an ItemsControl as host so there is no need for custom R
 
 ## Registration of Views
 
-So it's time to register views with the created regions and therefore the RegionManager provides the _**RegisterViewWithRegion**_ method:
+So now it's time to register some views with the created regions and therefore the RegionManager provides the _**RegisterViewWithRegion**_ method:
 
 ```c#
 // Register views
@@ -153,3 +153,13 @@ if (regionManager != null)
 	regionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
 }
 ```
+
+In this example three views are registered. 
+
+1. The View with the Settings-Button in the RightWindowCommandsRegion (top right corner)
+2. The flyout with the settings on the right side (FlyoutRegion)
+3. A region with the settings tile in the MainRegion
+
+So the MainWindow should look like this:
+
+![http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_10.png)
