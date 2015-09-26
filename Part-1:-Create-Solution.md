@@ -1,6 +1,10 @@
 Prism is a framework for building loosely coupled, maintainable and testable XAML applications in WPF. Prism provides an implementation of a collection of design patterns that are helpful in writing well structured and maintainable XAML applications, including MVVM, dependency injection, commands, EventAggregator, and others. Prism 6 is fully open source and the GitHub-Repository can be found here: [https://github.com/PrismLibrary/Prism](https://github.com/PrismLibrary/Prism). MahApps.Metro is a toolkit for creating metro-style WPF applications. It contains a lot of styles and templates for all common controls (like Button, Checkbox, Tabcontrol, ...). It's also full open source and the repository can be found here: [https://github.com/MahApps/MahApps.Metro](https://github.com/MahApps/MahApps.Metro)
 
-The sample demonstrates the combination of these two great libraries. To create a PRISM solution the following tasks has to be performed: 
+The sample demonstrates the combination of these two great libraries. 
+
+## Create basic Prism application
+
+To create a Prism application the following tasks has to be performed: 
 
 1. **Create a solution with a shell project**. In this task, you create the initial Visual Studio solution and add a WPF Application project that is the basis of solutions built using Prism Library. This project is known as the shell project.
 2. **Set up the shell window**. In this task, you set up a window, the shell window, to host different user interface (UI) components in a decoupled way. The components normally came from the different modules that we will create later.
@@ -91,3 +95,8 @@ protected override void OnStartup(StartupEventArgs e)
     </Application.Resources>
 </Application>
 ```
+These are the basic steps for creating a Prism application. Now you should be able to compile and run the application with the default style. The main window should look like this:
+
+![MainWindow with default style](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_04.png)
+
+## Use MahApps.Metro Style
