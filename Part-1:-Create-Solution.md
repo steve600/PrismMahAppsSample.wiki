@@ -71,4 +71,23 @@ protected override void InitializeShell()
     Application.Current.MainWindow.Show();
 }
 ```
-    
+6. Now create an instance of the Bootstrapper. Override the _**OnStartup**_ method within the App.xaml.cs file:
+```c#
+protected override void OnStartup(StartupEventArgs e)
+{
+    base.OnStartup(e);
+    Bootstrapper bootstrapper = new Bootstrapper();
+    bootstrapper.Run();
+}
+```
+7. Remove the _StartupUri_ attribute from the App.xaml file. Since we will manually create the main window of the application within the bootstrapper this attribute is not longer needed. After that App.xaml looks like this:
+```xml
+<Application x:Class="PrismMahAppsSample.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PrismMahAppsSample">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>
+```
