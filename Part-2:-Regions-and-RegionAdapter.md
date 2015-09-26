@@ -8,5 +8,15 @@ The **RegionManager** class is responsible for creating and maintaining a collec
 
 ![Region, control, and adapter relationship](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_07.png)
 
-In the sample application the following regions exists:
+So now enough of the the theory let's have a look at the sample application. In the sample application the following regions exists:
+
+![MainDialog with regions](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_MainDialog.png)
+
+## Definition of Regions
+
+The **RegionManager** can create regions in code or in XAML. The **RegionManager.RegionName** attached property is used to create a region in XAML by applying the attached property to the host control. In the sample application we use both methods.
+
+### XAML-Declaration of Regions
+
+### CodeBehind-Declaration of Regions
 
