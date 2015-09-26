@@ -96,7 +96,7 @@ namespace PrismMahAppsSample.Infrastructure.Constants
 
 ### CodeBehind-Declaration of Regions
 
-The Flyout- and the Toolbar-Region have to be declared in the CodeBehind. Reason: The RegionManager.RegionName attached property XAML-Declaration doesn't work for this scenario because these objects declarated outside the logical tree (so these objects are not part of the logical tree, hence the parent that has the region manager to use (the Window) cannot be found using LogicalTreeHelper.FindParent). Therefore the RegionManager is never found and cannot be assigned automatically by Prism. This means we have to handle this ourselves (many thanks to Brian Lagunas for pointing this out):
+The Flyout- and the Toolbar-Regions (FlyoutRegion, LeftWindowCommandsRegion and RightWindowCommandsRegion) have to be declared in the CodeBehind. Reason: The _RegionManager.RegionName_ attached property XAML-Declaration doesn't work for this scenario because these objects declarated outside the logical tree (so these objects are not part of the logical tree, hence the parent that has the region manager to use (the Window) cannot be found using LogicalTreeHelper.FindParent). Therefore the _RegionManager_ is never found and cannot be assigned automatically by Prism. This means we have to handle this ourselves (many thanks to Brian Lagunas for pointing this out):
 
 ```c#
 using MahApps.Metro.Controls;
@@ -132,5 +132,24 @@ namespace PrismMahAppsSample.Shell.Views
             RegionManager.SetRegionManager(regionTarget, regionManager);
         }
     }
+}
+```
+All defined regions use an ItemsControl as host so there is no need for custom RegionAdapters because Prism delivers a RegionAdapter for the ItemsControl out-of-the-box. 
+
+## Registration of Views
+
+So it's time to register views with the created regions and therefore the RegionManager provides the _**RegisterViewWithRegion**_ method:
+
+```c#
+// Register views
+var regionManager = this.Container.Resolve<IRegionManager>();
+if (regionManager != null)
+{
+	// Add right windows commands
+	regionManager.RegisterViewWithRegion(RegionNames.RightWindowCommandsRegion, typeof(RightTitlebarCommands));
+	// Add flyouts
+	regionManager.RegisterViewWithRegion(RegionNames.FlyoutRegion, typeof(ShellSettingsFlyout));
+	// Add tiles to MainRegion
+	regionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
 }
 ```
