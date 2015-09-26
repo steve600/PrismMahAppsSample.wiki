@@ -196,3 +196,96 @@ public void ShowFlyout(string flyoutName)
 	}
 }
 ```
+
+### FlyoutService
+
+To make the behavior for opening flyouts globally available there is a FlyoutService (again a big thanks to Brian Lagunas for this). This service provides a command to open a specific flyout (the command expects the flyout name as parameter):
+
+```c#
+public class FlyoutService : IFlyoutService
+{
+	IRegionManager _regionManager;
+
+	public ICommand ShowFlyoutCommand { get; private set; }
+
+	public FlyoutService(IRegionManager regionManager, IApplicationCommands applicationCommands)
+	{
+		_regionManager = regionManager;
+
+		ShowFlyoutCommand = new DelegateCommand<string>(ShowFlyout, CanShowFlyout);
+		applicationCommands.ShowFlyoutCommand.RegisterCommand(ShowFlyoutCommand);
+	}
+
+	public void ShowFlyout(string flyoutName)
+	{
+		var region = _regionManager.Regions[RegionNames.FlyoutRegion];
+
+		if (region != null)
+		{
+			var flyout = region.Views.Where(v => v is IFlyoutView && ((IFlyoutView)v).FlyoutName.Equals(flyoutName)).FirstOrDefault() as Flyout;
+
+			if (flyout != null)
+			{
+				flyout.IsOpen = !flyout.IsOpen;
+			}
+		}
+	}
+
+	public bool CanShowFlyout(string flyoutName)
+	{
+		return true;
+	}
+}
+```
+
+This command is then registered in a static class with globally available commands named ApplicationCommands (located in the PrismMahAppsSample.Infrastructure project).
+
+```c#
+using Prism.Commands;
+
+namespace PrismMahAppsSample.Infrastructure
+{
+    public static class ApplicationCommands
+    {
+        public static CompositeCommand ShowFlyoutCommand = new CompositeCommand();
+    }
+
+    public interface IApplicationCommands
+    {
+        CompositeCommand ShowFlyoutCommand { get; }
+    }
+
+    public class ApplicationCommandsProxy : IApplicationCommands
+    {
+        public CompositeCommand ShowFlyoutCommand
+        {
+            get { return ApplicationCommands.ShowFlyoutCommand; }
+        }
+    }
+}
+```
+
+The following code example shows how to bind this command to a button:
+
+```xaml
+...
+xmlns:inf="clr-namespace:PrismMahAppsSample.Infrastructure;assembly=PrismMahAppsSample.Infrastructure"
+...
+<Button Command="{x:Static inf:ApplicationCommands.ShowFlyoutCommand}"
+		CommandParameter="{x:Static constants:FlyoutNames.ShellSettingsFlyout}">
+```
+
+or a tile
+
+```xaml
+<metro:Tile Title="{lex:Loc ShellSettings}" 
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Command="{x:Static inf:ApplicationCommands.ShowFlyoutCommand}"
+                    CommandParameter="{x:Static constants:FlyoutNames.ShellSettingsFlyout}"
+                    TiltFactor="1"                    
+                    Width="120" 
+                    Height="100" />
+```
+
+The names of the flyouts are also defined in a static class located in the PrismMahAppsSample.Infrastructure project (like the names of the regions).
