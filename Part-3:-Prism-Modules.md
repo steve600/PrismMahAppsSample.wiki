@@ -110,3 +110,31 @@ public class ModuleA : PrismBaseModule
 Within this module some views are registered (the views are assigned to the created regions). Depending on the purpose of the module, it would be also possible to make additional services, styles or some other functionality available to the application.
 
 ## Registering a module
+
+Here you have different possibilities to register the modules. Modules can be registered in the following ways:
+
+* **Directly in code** - Modules can be directly registered in the module catalog in the application code. Using this approach, you can use conditional logic to determine which module should be included in your application. Modules added in code are referenced by the application instead of being loaded at run time. 
+* **Using configuration** - Prism can register modules with the module catalog by loading a configuration file. Declaring the modules in configuration allows the modules to be loaded and initialized independent of the application.
+* **Using directory inspection** - a directory can be specified and inspected to load assemblies in the directory and discover modules. 
+
+Here you will find more information about this topic: [https://msdn.microsoft.com/en-us/library/ff921068(v=pandp.40).aspx](https://msdn.microsoft.com/en-us/library/ff921068(v=pandp.40).aspx)
+
+In the sample application the first approach (directly in code) is used. Therefore the Bootstrapper provides the _**ConfigureModuleCatalog**_ method:
+
+```c#
+/// <summary>
+/// Configure the module catalog
+/// </summary>
+protected override void ConfigureModuleCatalog()
+{
+	ModuleCatalog moduleCatalog = (ModuleCatalog)this.ModuleCatalog;
+	// Register ModuleA
+	moduleCatalog.AddModule(typeof(ModuleA.ModuleA));
+	// Register ModuleB
+	moduleCatalog.AddModule(typeof(ModuleB.ModuleB));
+}
+```
+
+So you're done with the creation of the module and the main window should be dynamically expanded by the modules (this means you should see the registered views within the MainWindow):
+
+![http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_13.png](http://csharp-blog.de/wp-content/uploads/2015/09/PrismMahAppsSample_13.png)
