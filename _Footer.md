@@ -1,1 +1,1 @@
-Footer Page
+Footer Page (open)
